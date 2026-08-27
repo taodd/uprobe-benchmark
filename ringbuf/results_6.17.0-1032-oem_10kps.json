@@ -1,0 +1,1331 @@
+{
+  "kernel": "6.17.0-1032-oem",
+  "cpu": "AMD Ryzen AI 7 PRO 350 w/ Radeon 860M",
+  "iters": 50000,
+  "runs": 3,
+  "pin_cpu": 4,
+  "spin_ns": 100000,
+  "baseline_ns": 100104.69,
+  "results": [
+    {
+      "prog": "rb_noop",
+      "consumer": "none",
+      "iters": 50000,
+      "wall_ns_per_call": 100601.81,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 18.44,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_noop",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100530.15,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 17.88,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_noop",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100601.81,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 18.44,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_noop",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100794.6,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 18.37,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 497.11999999999534,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_noop",
+      "consumer": "poll",
+      "iters": 50000,
+      "wall_ns_per_call": 100671.95,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 18.09,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_noop",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 100655.58,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 18.65,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_noop",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 100671.95,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 18.09,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_noop",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101022.19,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 18.21,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 567.2599999999948,
+      "dropped": 50000
+    },
+    {
+      "prog": "rb_noop",
+      "consumer": "consume:10",
+      "iters": 50000,
+      "wall_ns_per_call": 100553.14,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 18.54,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_noop",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100535.26,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 18.06,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_noop",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100553.14,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 18.54,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_noop",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100574.68,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 18.53,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 448.4499999999971,
+      "dropped": 50000
+    },
+    {
+      "prog": "rb_discard_64",
+      "consumer": "none",
+      "iters": 50000,
+      "wall_ns_per_call": 100542.75,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 25.61,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_discard_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100527.33,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 25.09,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100542.75,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 25.61,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100582.89,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 25.76,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 438.0599999999977,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_discard_64",
+      "consumer": "poll",
+      "iters": 50000,
+      "wall_ns_per_call": 101916.35,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 1389.92,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_discard_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101912.54,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1389.04,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101916.35,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1389.92,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101955.34,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1431.74,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 1811.6600000000035,
+      "dropped": 50000
+    },
+    {
+      "prog": "rb_discard_64",
+      "consumer": "consume:10",
+      "iters": 50000,
+      "wall_ns_per_call": 100653.92,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 38.7,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_discard_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100649.97,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 38.15,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100653.92,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 38.7,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100706.26,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 36.94,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 549.2299999999959,
+      "dropped": 50000
+    },
+    {
+      "prog": "rb_submit_64",
+      "consumer": "none",
+      "iters": 50000,
+      "wall_ns_per_call": 100564.41,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 27.24,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_submit_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100533.93,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 26.37,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100564.41,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 27.24,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100604.37,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 27.71,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 459.72000000000116,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_64",
+      "consumer": "poll",
+      "iters": 50000,
+      "wall_ns_per_call": 101961.24,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 1403.37,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_submit_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101940.51,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1422.12,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101961.24,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1403.37,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101981.64,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1410.62,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 1856.550000000003,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_64",
+      "consumer": "consume:10",
+      "iters": 50000,
+      "wall_ns_per_call": 100740.48,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 56.68,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_submit_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100683.51,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 56.15,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100740.48,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 56.68,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100865.99,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 57.21,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 635.7899999999936,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_nowakeup_64",
+      "consumer": "none",
+      "iters": 50000,
+      "wall_ns_per_call": 100719.43,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 26.03,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_submit_nowakeup_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100656.73,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 26.55,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_nowakeup_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100719.43,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 26.03,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_nowakeup_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100828.22,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 26.86,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 614.7399999999907,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_nowakeup_64",
+      "consumer": "poll",
+      "iters": 50000,
+      "wall_ns_per_call": 100612.07,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 25.86,
+      "consumed": 3640,
+      "runs": [
+        {
+          "prog": "rb_submit_nowakeup_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 100587.8,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 26.66,
+          "consumed": 3640
+        },
+        {
+          "prog": "rb_submit_nowakeup_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 100612.07,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 25.86,
+          "consumed": 3640
+        },
+        {
+          "prog": "rb_submit_nowakeup_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 100736.57,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 27.21,
+          "consumed": 3640
+        }
+      ],
+      "overhead_ns": 507.38000000000466,
+      "dropped": 46360
+    },
+    {
+      "prog": "rb_submit_nowakeup_64",
+      "consumer": "consume:10",
+      "iters": 50000,
+      "wall_ns_per_call": 100662.03,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 45.24,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_submit_nowakeup_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100647.86,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 43.13,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_nowakeup_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100662.03,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 45.24,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_nowakeup_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100697.28,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 44.44,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 557.3399999999965,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_forcewakeup_64",
+      "consumer": "none",
+      "iters": 50000,
+      "wall_ns_per_call": 100688.04,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 88.77,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_submit_forcewakeup_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100608.58,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 82.48,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_forcewakeup_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100688.04,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 88.77,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_forcewakeup_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100836.46,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 80.56,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 583.3499999999913,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_forcewakeup_64",
+      "consumer": "poll",
+      "iters": 50000,
+      "wall_ns_per_call": 102017.39,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 1387.94,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_submit_forcewakeup_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101977.57,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1410.56,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_forcewakeup_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 102017.39,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1387.94,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_forcewakeup_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 102109.0,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1370.44,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 1912.699999999997,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_forcewakeup_64",
+      "consumer": "consume:10",
+      "iters": 50000,
+      "wall_ns_per_call": 101454.24,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 867.64,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_submit_forcewakeup_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 101419.61,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 866.82,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_forcewakeup_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 101454.24,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 867.64,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_forcewakeup_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 101552.21,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 875.62,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 1349.550000000003,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_output_64",
+      "consumer": "none",
+      "iters": 50000,
+      "wall_ns_per_call": 100692.4,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 38.18,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_output_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100640.81,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 39.41,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_output_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100692.4,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 38.18,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_output_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100890.78,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 40.74,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 587.7099999999919,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_output_64",
+      "consumer": "poll",
+      "iters": 50000,
+      "wall_ns_per_call": 101974.37,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 1416.99,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_output_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101908.28,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1415.2,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_output_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101974.37,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1416.99,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_output_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 102006.7,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1435.28,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 1869.679999999993,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_output_64",
+      "consumer": "consume:10",
+      "iters": 50000,
+      "wall_ns_per_call": 100756.23,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 53.88,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_output_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100668.56,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 54.27,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_output_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100756.23,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 53.88,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_output_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100830.0,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 55.73,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 651.5399999999936,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_output_nowakeup_64",
+      "consumer": "none",
+      "iters": 50000,
+      "wall_ns_per_call": 100737.3,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 39.2,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_output_nowakeup_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100674.24,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 38.83,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_output_nowakeup_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100737.3,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 39.2,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_output_nowakeup_64",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100779.24,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 40.24,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 632.6100000000006,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_output_nowakeup_64",
+      "consumer": "poll",
+      "iters": 50000,
+      "wall_ns_per_call": 100678.15,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 38.91,
+      "consumed": 3640,
+      "runs": [
+        {
+          "prog": "rb_output_nowakeup_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 100628.81,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 39.1,
+          "consumed": 3640
+        },
+        {
+          "prog": "rb_output_nowakeup_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 100678.15,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 38.91,
+          "consumed": 3640
+        },
+        {
+          "prog": "rb_output_nowakeup_64",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 100876.14,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 39.48,
+          "consumed": 3640
+        }
+      ],
+      "overhead_ns": 573.4599999999919,
+      "dropped": 46360
+    },
+    {
+      "prog": "rb_output_nowakeup_64",
+      "consumer": "consume:10",
+      "iters": 50000,
+      "wall_ns_per_call": 100971.52,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 44.98,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_output_nowakeup_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100923.43,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 44.69,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_output_nowakeup_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100971.52,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 44.98,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_output_nowakeup_64",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 101179.03,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 47.28,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 866.8300000000017,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_discard_888",
+      "consumer": "none",
+      "iters": 50000,
+      "wall_ns_per_call": 100740.08,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 25.5,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_discard_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100719.53,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 24.89,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100740.08,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 25.5,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100748.21,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 26.24,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 635.3899999999994,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_discard_888",
+      "consumer": "poll",
+      "iters": 50000,
+      "wall_ns_per_call": 101962.57,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 1458.57,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_discard_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101936.89,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1419.83,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101962.57,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1458.57,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101972.01,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1431.67,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 1857.8800000000047,
+      "dropped": 50000
+    },
+    {
+      "prog": "rb_discard_888",
+      "consumer": "consume:10",
+      "iters": 50000,
+      "wall_ns_per_call": 100711.75,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 38.24,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_discard_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100683.89,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 37.51,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100711.75,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 38.24,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_discard_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100739.24,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 37.79,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 607.0599999999977,
+      "dropped": 50000
+    },
+    {
+      "prog": "rb_submit_888",
+      "consumer": "none",
+      "iters": 50000,
+      "wall_ns_per_call": 100652.63,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 25.44,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_submit_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100629.86,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 25.57,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100652.63,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 25.44,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100665.0,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 25.79,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 547.9400000000023,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_888",
+      "consumer": "poll",
+      "iters": 50000,
+      "wall_ns_per_call": 101973.13,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 1410.08,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_submit_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101915.6,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1428.58,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101973.13,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1410.08,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 102064.35,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1407.57,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 1868.4400000000023,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_888",
+      "consumer": "consume:10",
+      "iters": 50000,
+      "wall_ns_per_call": 100723.24,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 56.39,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_submit_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100714.61,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 56.48,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100723.24,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 56.39,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100734.85,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 56.53,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 618.5500000000029,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_nowakeup_888",
+      "consumer": "none",
+      "iters": 50000,
+      "wall_ns_per_call": 100580.22,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 25.01,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_submit_nowakeup_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100517.36,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 25.34,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_nowakeup_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100580.22,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 25.01,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_nowakeup_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100593.71,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 25.04,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 475.52999999999884,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_nowakeup_888",
+      "consumer": "poll",
+      "iters": 50000,
+      "wall_ns_per_call": 100675.73,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 24.96,
+      "consumed": 292,
+      "runs": [
+        {
+          "prog": "rb_submit_nowakeup_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 100628.51,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 24.7,
+          "consumed": 292
+        },
+        {
+          "prog": "rb_submit_nowakeup_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 100675.73,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 24.96,
+          "consumed": 292
+        },
+        {
+          "prog": "rb_submit_nowakeup_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 100869.7,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 26.85,
+          "consumed": 292
+        }
+      ],
+      "overhead_ns": 571.0399999999936,
+      "dropped": 49708
+    },
+    {
+      "prog": "rb_submit_nowakeup_888",
+      "consumer": "consume:10",
+      "iters": 50000,
+      "wall_ns_per_call": 100694.53,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 45.43,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_submit_nowakeup_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100664.6,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 45.16,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_nowakeup_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100694.53,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 45.43,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_nowakeup_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 100931.21,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 47.31,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 589.8399999999965,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_forcewakeup_888",
+      "consumer": "none",
+      "iters": 50000,
+      "wall_ns_per_call": 100552.24,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 31.0,
+      "consumed": 0,
+      "runs": [
+        {
+          "prog": "rb_submit_forcewakeup_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100537.04,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 29.56,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_forcewakeup_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100552.24,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 31.0,
+          "consumed": 0
+        },
+        {
+          "prog": "rb_submit_forcewakeup_888",
+          "consumer": "none",
+          "iters": 50000,
+          "wall_ns_per_call": 100562.24,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 30.79,
+          "consumed": 0
+        }
+      ],
+      "overhead_ns": 447.5500000000029,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_forcewakeup_888",
+      "consumer": "poll",
+      "iters": 50000,
+      "wall_ns_per_call": 101954.16,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 1463.87,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_submit_forcewakeup_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101946.09,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1452.13,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_forcewakeup_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101954.16,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1463.87,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_forcewakeup_888",
+          "consumer": "poll",
+          "iters": 50000,
+          "wall_ns_per_call": 101994.26,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 1431.2,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 1849.4700000000012,
+      "dropped": 0
+    },
+    {
+      "prog": "rb_submit_forcewakeup_888",
+      "consumer": "consume:10",
+      "iters": 50000,
+      "wall_ns_per_call": 101436.76,
+      "bpf_run_cnt": 50000,
+      "bpf_avg_ns": 887.96,
+      "consumed": 50000,
+      "runs": [
+        {
+          "prog": "rb_submit_forcewakeup_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 101378.15,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 886.05,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_forcewakeup_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 101436.76,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 887.96,
+          "consumed": 50000
+        },
+        {
+          "prog": "rb_submit_forcewakeup_888",
+          "consumer": "consume:10",
+          "iters": 50000,
+          "wall_ns_per_call": 101550.05,
+          "bpf_run_cnt": 50000,
+          "bpf_avg_ns": 885.28,
+          "consumed": 50000
+        }
+      ],
+      "overhead_ns": 1332.0699999999924,
+      "dropped": 0
+    }
+  ]
+}

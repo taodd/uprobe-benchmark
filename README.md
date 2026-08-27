@@ -89,3 +89,19 @@ python3 batch_run_testflinger.py
 
 ## License
 Dual BSD/GPL licensed.
+
+---
+
+## Ring Buffer Overhead Benchmark (`ringbuf/`)
+
+A companion microbenchmark isolating the cost of `bpf_ringbuf_reserve()` /
+`bpf_ringbuf_submit()` inside a uprobe, and in particular the **consumer
+wakeup** (`irq_work` + IPI) that the default adaptive notification triggers
+whenever a `ring_buffer__poll()` consumer is caught up. On 6.17 / Ryzen the
+ring buffer itself costs ~25–45 ns per event but the wakeup costs ~1.4 µs —
+about 3× the int3 trap. `BPF_RB_NO_WAKEUP` plus a periodic
+`ring_buffer__consume()` in userspace removes it. See `ringbuf/README.md`.
+
+```bash
+cd ringbuf && make && sudo ./run_ringbuf_bench.py --spin-ns 100000 -n 50000 -r 3
+```
