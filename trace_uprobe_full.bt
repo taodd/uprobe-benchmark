@@ -1,0 +1,46 @@
+uprobe:$1:benchmark_target_func
+{
+    @uprobe_hits++;
+}
+
+kprobe:uprobe_notify_resume
+{
+    @start_resume[tid] = nsecs;
+}
+
+kretprobe:uprobe_notify_resume
+/@start_resume[tid]/
+{
+    $lat = nsecs - @start_resume[tid];
+    @uprobe_notify_resume_hist = hist($lat);
+    @uprobe_notify_resume_avg_ns = avg($lat);
+    @uprobe_notify_resume_min_ns = min($lat);
+    @uprobe_notify_resume_max_ns = max($lat);
+    delete(@start_resume[tid]);
+}
+
+kprobe:arch_uprobe_pre_xol
+{
+    @start_pre[tid] = nsecs;
+}
+
+kretprobe:arch_uprobe_pre_xol
+/@start_pre[tid]/
+{
+    $lat = nsecs - @start_pre[tid];
+    @pre_xol_avg_ns = avg($lat);
+    delete(@start_pre[tid]);
+}
+
+kprobe:arch_uprobe_post_xol
+{
+    @start_post[tid] = nsecs;
+}
+
+kretprobe:arch_uprobe_post_xol
+/@start_post[tid]/
+{
+    $lat = nsecs - @start_post[tid];
+    @post_xol_avg_ns = avg($lat);
+    delete(@start_post[tid]);
+}

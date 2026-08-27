@@ -1,0 +1,65 @@
+job_queue: lenovo-thinkpad-p16s-gen-4-amd-c36888
+provision_data:
+  distro: jammy
+test_data:
+  test_cmds: "set -x\necho 'Testing on 6.8 HWE kernel' && sudo apt-get update && sudo\
+    \ apt-get install -y linux-generic-hwe-22.04\nuname -a\n\n# Run benchmark payload\n\
+    #!/bin/bash\nset -x\n\necho \"=== System Info ===\"\nuname -a\nlscpu | grep \"\
+    Model name\\|CPU(s):\"\n\nWORKDIR=/tmp/uprobe_bench\nmkdir -p \"$WORKDIR\"\ncd\
+    \ \"$WORKDIR\"\n\n# Mount tracing filesystems\nsudo mount -t debugfs none /sys/kernel/debug\
+    \ 2>/dev/null || true\nsudo mount -t tracefs nodev /sys/kernel/tracing 2>/dev/null\
+    \ || true\nsudo mount -t tracefs nodev /sys/kernel/debug/tracing 2>/dev/null ||\
+    \ true\nsudo chmod 777 /sys/kernel/debug/tracing 2>/dev/null || true\nsudo chmod\
+    \ 777 /sys/kernel/tracing 2>/dev/null || true\n\n# Install build dependencies\n\
+    sudo apt-get update\nsudo apt-get install -y gcc make bpftrace binutils\n\n# Write\
+    \ target benchmark C source\ncat << 'TARGET_EOF' > uprobe_target.c\n#define _GNU_SOURCE\n\
+    #include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n\
+    #include <time.h>\n#include <pthread.h>\n#include <unistd.h>\n#include <getopt.h>\n\
+    \n__attribute__((noinline))\nunsigned long benchmark_target_func(unsigned long\
+    \ a, unsigned long b) {\n    asm volatile(\"\" : \"+r\"(a), \"+r\"(b));\n    return\
+    \ a + b;\n}\n\nstatic inline uint64_t get_time_ns(void) {\n    struct timespec\
+    \ ts;\n    clock_gettime(CLOCK_MONOTONIC_RAW, &ts);\n    return (uint64_t)ts.tv_sec\
+    \ * 1000000000ULL + ts.tv_nsec;\n}\n\ntypedef struct {\n    int thread_id;\n \
+    \   uint64_t iterations;\n    pthread_barrier_t *barrier;\n    uint64_t completed_iters;\n\
+    \    uint64_t elapsed_ns;\n} thread_data_t;\n\nvoid *worker_func(void *arg) {\n\
+    \    thread_data_t *data = (thread_data_t *)arg;\n    unsigned long a = 1, b =\
+    \ 2;\n    pthread_barrier_wait(data->barrier);\n    uint64_t start = get_time_ns();\n\
+    \    for (uint64_t i = 0; i < data->iterations; i++) {\n        benchmark_target_func(a,\
+    \ b);\n    }\n    uint64_t end = get_time_ns();\n    data->completed_iters = data->iterations;\n\
+    \    data->elapsed_ns = end - start;\n    return NULL;\n}\n\nint main(int argc,\
+    \ char *argv[]) {\n    int num_threads = 1;\n    uint64_t iterations = 1000000;\n\
+    \    int opt;\n    while ((opt = getopt(argc, argv, \"t:n:\")) != -1) {\n    \
+    \    switch (opt) {\n            case 't': num_threads = atoi(optarg); break;\n\
+    \            case 'n': iterations = strtoull(optarg, NULL, 10); break;\n     \
+    \   }\n    }\n    pthread_t threads[num_threads];\n    thread_data_t tdata[num_threads];\n\
+    \    pthread_barrier_t barrier;\n    pthread_barrier_init(&barrier, NULL, num_threads);\n\
+    \n    for (int i = 0; i < num_threads; i++) {\n        tdata[i].thread_id = i;\n\
+    \        tdata[i].iterations = iterations;\n        tdata[i].barrier = &barrier;\n\
+    \        tdata[i].completed_iters = 0;\n        tdata[i].elapsed_ns = 0;\n   \
+    \     pthread_create(&threads[i], NULL, worker_func, &tdata[i]);\n    }\n    uint64_t\
+    \ total_iters = 0, max_elapsed = 0;\n    for (int i = 0; i < num_threads; i++)\
+    \ {\n        pthread_join(threads[i], NULL);\n        total_iters += tdata[i].completed_iters;\n\
+    \        if (tdata[i].elapsed_ns > max_elapsed) max_elapsed = tdata[i].elapsed_ns;\n\
+    \    }\n    pthread_barrier_destroy(&barrier);\n    double total_sec = (double)max_elapsed\
+    \ / 1e9;\n    double throughput = (double)total_iters / total_sec;\n    double\
+    \ avg_lat_ns = (double)max_elapsed / (double)(total_iters / num_threads);\n  \
+    \  printf(\"[RESULT] Total calls: %lu, Elapsed: %.6f s\\n\", total_iters, total_sec);\n\
+    \    printf(\"[RESULT] Throughput: %.2f ops/sec (%.2f Mops/s)\\n\", throughput,\
+    \ throughput / 1e6);\n    printf(\"[RESULT] Avg Latency: %.2f ns/call\\n\", avg_lat_ns);\n\
+    \    return 0;\n}\nTARGET_EOF\n\ngcc -O2 uprobe_target.c -o uprobe_target -lpthread\n\
+    \necho \"=== 1. Running Baseline (No Probing) ===\"\n./uprobe_target -t 1 -n 10000000\n\
+    \nTARGET_PATH=$(readlink -f ./uprobe_target)\n\necho \"=== 2. Running bpftrace\
+    \ Uprobe (Entry) ===\"\nsudo bpftrace -e \"uprobe:$TARGET_PATH:benchmark_target_func\
+    \ { @c = count(); }\" -c \"$TARGET_PATH -t 1 -n 1000000\"\n\necho \"=== 3. Running\
+    \ bpftrace Uretprobe (Exit) ===\"\nsudo bpftrace -e \"uretprobe:$TARGET_PATH:benchmark_target_func\
+    \ { @c = count(); }\" -c \"$TARGET_PATH -t 1 -n 1000000\"\n\necho \"=== 4. Running\
+    \ bpftrace Uprobe + Uretprobe (Both) ===\"\nsudo bpftrace -e \"uprobe:$TARGET_PATH:benchmark_target_func\
+    \ { @c = count(); } uretprobe:$TARGET_PATH:benchmark_target_func { @r = count();\
+    \ }\" -c \"$TARGET_PATH -t 1 -n 1000000\"\n\necho \"=== 5. Running Multi-Thread\
+    \ Scalability (2 Threads) ===\"\nsudo bpftrace -e \"uprobe:$TARGET_PATH:benchmark_target_func\
+    \ { @c = count(); }\" -c \"$TARGET_PATH -t 2 -n 500000\"\n\necho \"=== 6. Running\
+    \ Multi-Thread Scalability (4 Threads) ===\"\nsudo bpftrace -e \"uprobe:$TARGET_PATH:benchmark_target_func\
+    \ { @c = count(); }\" -c \"$TARGET_PATH -t 4 -n 500000\"\n\necho \"=== 7. Running\
+    \ Multi-Thread Scalability (8 Threads) ===\"\nsudo bpftrace -e \"uprobe:$TARGET_PATH:benchmark_target_func\
+    \ { @c = count(); }\" -c \"$TARGET_PATH -t 8 -n 500000\"\n\necho \"=== BENCHMARK\
+    \ SUITE COMPLETE ===\"\n\n"
