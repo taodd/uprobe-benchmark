@@ -19,6 +19,38 @@ make                       # needs libbpf-dev, clang
 sudo ./run_ringbuf_bench.py --spin-ns 100000 -n 50000 -r 3 --cpu 4
 ```
 
+## Cache eviction between hits (`--thrash-mb`, `-t`)
+
+A hot loop keeps the whole uprobe path (kernel text, uprobe/utask/XOL state,
+JIT'd program, ring buffer metadata) in L1/L2, which is the best case a real
+process never sees.  `--thrash-mb N` writes an N MB buffer between calls with
+one ordinary store per cache line (not `memset()`, whose non-temporal stores
+bypass L2 and evict nothing), so a buffer larger than L2 evicts L1/L2 and one
+larger than L3 evicts L3 as well.  `-t N` runs N producer threads so the
+probe's write-shared state migrates between cores.  `ns_per_call` is timed
+around the probed call only, so the eviction work does not enter the number.
+
+Uprobe with an empty BPF program, one thread pinned to a Zen 5 core
+(L2 1 MB, L3 16 MB), Linux 6.17, median of 3:
+
+| evicted before each hit | uprobe cost / hit | L1->L2 fills | L2->L3 fills | DRAM fills | i-fetch L2 misses |
+|---|---:|---:|---:|---:|---:|
+| nothing (hot loop) | 424 ns | 2 | 0 | 0 | 0 |
+| 1 MB | 578 ns | 48 | 30 | 0 | 23 |
+| 4 MB (L1/L2 gone, L3 intact) | 663 ns | 2 | 74 | 0 | 50 |
+| 64 MB (L3 gone) | 2,779 ns | 2 | 52 | 25 | 57 |
+
+(fill counts per hit inside `handle_swbp`, AMD `ls_any_fills_from_sys`)
+
+L1/L2 misses alone add ~0.25 us; once the path also misses L3 the hit costs
+~2.8 us - about what the same uprobe costs on a busy multi-threaded Ceph OSD,
+where cross-core sharing of the uprobe state adds what single-threaded
+eviction cannot reproduce.
+
+    sudo ./run_ringbuf_bench.py --thrash-mb 4  -n 3000 -r 3 --cpu 0 --progs rb_noop --consumers none
+    sudo ./run_ringbuf_bench.py --thrash-mb 64 -n 300  -r 3 --cpu 0 --progs rb_noop --consumers none
+    sudo ./run_ringbuf_bench.py -t 8 --spin-ns 100000 -n 20000 --cpu 0,2,4,6,8,10,12,14 --progs rb_noop,rb_submit_nowakeup_888 --consumers consume:10
+
 ## Results — 6.17.0-1032-oem, AMD Ryzen AI 7 PRO 350, ~10k events/s, median of 3
 
 BPF body ns = in-kernel program run time per hit (bpf_stats). Overhead = wall

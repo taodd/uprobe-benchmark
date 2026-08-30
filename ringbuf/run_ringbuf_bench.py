@@ -31,9 +31,9 @@ PROGS = [
 CONSUMERS = ["none", "poll", "consume:10"]
 
 
-def run_cell(prog, consumer, iters, cpu, spin):
+def run_cell(prog, consumer, iters, cpu, spin, threads=1, thrash=0):
     pin = ["taskset", "-c", str(cpu)] if cpu is not None else []
-    tgt = subprocess.Popen(pin + [TARGET, str(iters), "w", str(spin)], stdin=subprocess.PIPE,
+    tgt = subprocess.Popen(pin + [TARGET, str(iters), "w", str(spin), str(threads), str(thrash)], stdin=subprocess.PIPE,
                            stdout=subprocess.PIPE, text=True)
     line = tgt.stdout.readline()
     pid = int(re.search(r"pid=(\d+)", line).group(1))
@@ -63,9 +63,9 @@ def run_cell(prog, consumer, iters, cpu, spin):
     }
 
 
-def baseline(iters, cpu, spin):
+def baseline(iters, cpu, spin, threads=1, thrash=0):
     pin = ["taskset", "-c", str(cpu)] if cpu is not None else []
-    out = subprocess.check_output(pin + [TARGET, str(iters), "n", str(spin)], text=True)
+    out = subprocess.check_output(pin + [TARGET, str(iters), "n", str(spin), str(threads), str(thrash)], text=True)
     return float(re.search(r"ns_per_call=([\d.]+)", out).group(1))
 
 
@@ -73,7 +73,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-n", "--iters", type=int, default=1_000_000)
     ap.add_argument("-r", "--runs", type=int, default=3, help="repeat each cell, report median")
-    ap.add_argument("--cpu", type=int, default=None, help="pin target to this CPU")
+    ap.add_argument("--cpu", type=str, default=None, help="pin target to this CPU list (taskset syntax)")
+    ap.add_argument("-t", "--threads", type=int, default=1,
+                    help="producer threads hitting the probe concurrently (OSD shard threads)")
+    ap.add_argument("--thrash-mb", type=int, default=0,
+                    help="write this many MB (one ordinary store per cache line) between calls: evicts the probe path from L1/L2 (>L2 size) or L3 (>L3 size)")
     ap.add_argument("--spin-ns", type=int, default=0,
                     help="busy-wait between calls; 100000 ~= 10k events/s like a busy OSD")
     ap.add_argument("--progs", default=",".join(PROGS))
@@ -84,7 +88,7 @@ def main():
         sys.exit("run as root")
 
     progs = args.progs.split(","); consumers = args.consumers.split(",")
-    base = sorted(baseline(args.iters, args.cpu, args.spin_ns) for _ in range(args.runs))[args.runs // 2]
+    base = sorted(baseline(args.iters, args.cpu, args.spin_ns, args.threads, args.thrash_mb) for _ in range(args.runs))[args.runs // 2]
     print(f"baseline (no probe): {base:.2f} ns/call\n")
 
     results = []
@@ -92,7 +96,7 @@ def main():
     print(hdr); print("-" * len(hdr))
     for prog in progs:
         for cons in consumers:
-            cells = [run_cell(prog, cons, args.iters, args.cpu, args.spin_ns) for _ in range(args.runs)]
+            cells = [run_cell(prog, cons, args.iters, args.cpu, args.spin_ns, args.threads, args.thrash_mb) for _ in range(args.runs)]
             cells.sort(key=lambda c: c["wall_ns_per_call"])
             c = dict(cells[args.runs // 2])
             c["runs"] = cells
@@ -107,7 +111,7 @@ def main():
     report = {
         "kernel": platform.release(),
         "cpu": next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "?"),
-        "iters": args.iters, "runs": args.runs, "pin_cpu": args.cpu, "spin_ns": args.spin_ns,
+        "iters": args.iters, "runs": args.runs, "pin_cpu": args.cpu, "spin_ns": args.spin_ns, "threads": args.threads, "thrash_mb": args.thrash_mb,
         "baseline_ns": base, "results": results,
     }
     out = args.out or os.path.join(HERE, f"results_{platform.release()}.json")
